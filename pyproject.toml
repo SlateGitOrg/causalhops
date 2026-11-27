@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "causalhops"
+version = "0.1.0"
+description = "Lateral-movement scoper that follows only time-respecting logons with captured credentials."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "causalhops contributors" }]
+keywords = ["incident-response", "lateral-movement", "active-directory", "temporal-graph", "dfir"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100"]
+
+[project.scripts]
+causalhops = "causalhops.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/causalhops"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
